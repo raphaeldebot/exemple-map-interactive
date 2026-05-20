@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta> 
+    <title>Exemple de carte avec OpenStreetMap et leaflet</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <style>
+        body{
+            text-align: center;
+        }
+      #map {
+        margin: 0 auto;
+        border: solid black 2px;
+        border-radius: 10px;
+        width: 600px;
+        height: 400px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Exemple de carte avec OpenStreetMap et leaflet</h1>
+    <div id="map"></div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <script>
+
+        // centre la carte et le zoom
+      var map = L.map("map").setView([50.825359, 4.338597], 13);
+
+
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(map);
+
+      var customIcon = L.icon({
+    iconUrl: "img/grey.png", // chemin vers ton PNG
+    iconSize: [40, 60],        // taille de l'image
+    iconAnchor: [20, 40],      // point qui touche la carte
+    popupAnchor: [0, -40]      // position du popup si tu en ajoutes un
+  });
+
+        
+
+
+      var marker = L.marker([50.825359, 4.338597],{
+        icon: customIcon
+      }).addTo(map);
+
+      marker.bindPopup("<b>Où veut tu allez ?")
+
+    $(document).keydown(function (e) {
+  var position = marker.getLatLng();
+
+  var lat = position.lat;
+  var lng = position.lng;
+
+  var step = 0.00001; // vitesse de déplacement
+
+  if (e.key === "ArrowUp") {
+    lat += step;
+  }
+
+  if (e.key === "ArrowDown") {
+    lat -= step;
+  }
+
+  if (e.key === "ArrowRight") {
+    lng += step;
+  }
+
+  if (e.key === "ArrowLeft") {
+    lng -= step;
+  }
+
+  marker.setLatLng([lat, lng]);
+
+  // optionnel : la carte suit le marker
+  map.panTo([lat, lng]);
+
+  // empêche la page de scroller avec les flèches
+  e.preventDefault();
+});
+    </script>
+  </body>
+</html>
